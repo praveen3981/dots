@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login with Phone - Dots</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="auth-page">
+
+  <div class="auth-box">
+    <h2 class="auth-title">Login with Phone</h2>
+    <form method="POST" action="/otp-login">
+      <input type="text" name="phone" placeholder="Enter phone number" class="auth-input" required>
+      <button type="submit" class="auth-btn">Send OTP</button>
+    </form>
+    <p class="auth-footer">or <a href="/login">Login with password</a></p>
+  </div>
+
+</body>
+</html>

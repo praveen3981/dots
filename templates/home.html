@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dots – Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <!-- Header with rocket -->
+  <div class="header">
+    Dots
+    <img src="/static/icons/rocket.svg" class="chat-icon" alt="Chat">
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number">24</div>
+      <div class="stat-label">Posts</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">1.2K</div>
+      <div class="stat-label">Followers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">560</div>
+      <div class="stat-label">Following</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">8.7K</div>
+      <div class="stat-label">Likes</div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <img src="/static/icons/home.svg" class="nav-icon" alt="Home">
+    </div>
+    <div class="nav-item">
+      <img src="/static/icons/search.svg" class="nav-icon" alt="Search">
+    </div>
+    <div class="nav-item plus-btn-wrapper">
+      <div class="plus-btn">
+        <img src="/static/icons/plus.svg" class="nav-icon" alt="Upload">
+      </div>
+    </div>
+    <div class="nav-item">
+      <img src="/static/icons/heart.svg" class="nav-icon" alt="Likes">
+    </div>
+    <div class="nav-item">
+      <img src="/static/icons/dots-ai.svg" class="nav-icon" alt="Dots AI">
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ username }}'s Profile – Dots</title>
+</head>
+<body>
+    <h1>📸 {{ username }}'s Profile</h1>
+
+    <p><a href="/">← Back to Home</a></p>
+
+    <h2>Uploaded Photos:</h2>
+
+    {% if photos %}
+        {% for photo in photos %}
+            <div style="margin: 20px 0; padding: 10px; border-bottom: 1px solid #ccc;">
+                <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" width="300"><br>
+                <strong>Caption:</strong> {{ photo.caption }}<br>
+                ❤️ {{ photo.likes }} Likes<br>
+
+                <strong>Comments:</strong>
+                <ul>
+                    {% for comment in photo.comments %}
+                        <li>{{ comment }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No photos uploaded by {{ username }} yet.</p>
+    {% endif %}
+</body>
+</html>

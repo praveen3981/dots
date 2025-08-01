@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify OTP - Dots</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="auth-page">
+
+  <div class="auth-box">
+    <h2 class="auth-title">Enter OTP</h2>
+    <form method="POST" action="/verify-otp">
+      <input type="text" name="otp" placeholder="6-digit code" class="auth-input" required>
+      <button type="submit" class="auth-btn">Verify & Login</button>
+    </form>
+    <p class="auth-footer">Didn’t get the code? <a href="/otp-login">Try again</a></p>
+  </div>
+
+</body>
+</html>

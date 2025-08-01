@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dots Chat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="chat-page">
+
+  <!-- Chat Header -->
+  <div class="chat-header">
+    <img src="/static/images/samira.jpg" class="chat-avatar-large" alt="Profile">
+    <div>
+      <div class="chat-username">Samira Hadid</div>
+      <div class="chat-status">Online</div>
+    </div>
+  </div>
+
+  <!-- Chat Messages -->
+  <div class="chat-container" id="chatBox">
+    {% for msg in messages %}
+    <div class="chat-msg {{ 'right' if msg.sender == session['username'] else 'left' }}">
+      {% if msg.sender != session['username'] %}
+        <img src="/static/images/you.jpg" class="chat-avatar">
+      {% endif %}
+      <div class="bubble">{{ msg.content }}</div>
+      {% if msg.sender == session['username'] %}
+        <img src="/static/images/samira.jpg" class="chat-avatar">
+      {% endif %}
+      <span class="seen">{{ msg.timestamp.split(' ')[1][:5] }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Chat Input -->
+  <div class="chat-input-bar">
+    <span class="icon">+</span>
+    <span class="icon">📷</span>
+    <input id="msgInput" type="text" placeholder="Type a message">
+    <span class="icon" onclick="sendMessage()">😊</span>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('msgInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      fetch('/send_message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `content=${encodeURIComponent(msg)}`
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'ok') {
+          location.reload(); // reload to see new message
+        }
+      });
+
+      input.value = '';
+    }
+
+    document.getElementById("msgInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+
+</body>
+</html>

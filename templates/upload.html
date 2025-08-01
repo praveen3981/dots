@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload | Dots</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="upload-container">
+    <h2 class="upload-title">Upload a Post</h2>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept="image/*,video/*" required class="upload-input">
+      <textarea name="caption" placeholder="Write a caption..." class="caption-input" required></textarea>
+      <button type="submit" class="upload-btn">Upload</button>
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+  </div>
+
+</body>
+</html>
